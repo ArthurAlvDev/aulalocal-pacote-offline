@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AulaLocal Offline — OlacDev</title>
+  <style>
+    :root { --bg: #f8fafc; --card: #fff; --text: #0f172a; --muted: #475569; --primary: #4338ca; --border: #cbd5e1; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    main { max-width: 780px; margin: 0 auto; padding: 24px 16px 48px; }
+    input, textarea { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; margin-bottom: 12px; }
+    button { background: var(--primary); color: #fff; border: 0; padding: 12px 18px; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-top: 16px; }
+    footer { text-align: center; padding: 24px 16px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); }
+    footer a { color: var(--primary); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>AulaLocal Offline</h1>
+    <p>Crie e exporte roteiros de aula ultraleves (&lt;50 KB) para escolas rurais e uso sem internet.</p>
+    <input id="title" type="text" value="Frações no Dia a Dia" aria-label="Título da aula" />
+    <textarea id="steps" rows="4" aria-label="Etapas da aula">Dividir uma barra de chocolate em 4 partes
+Comparar 1/2 com 2/4</textarea>
+    <button id="gen" type="button">Gerar Pacote Offline</button>
+    <section id="out" aria-live="polite"></section>
+  </main>
+  <footer>Made by <a href="https://olacdev.com/" target="_blank" rel="noopener noreferrer">OlacDev</a></footer>
+  <script type="module">
+    document.getElementById('gen').addEventListener('click', () => {
+      const title = document.getElementById('title').value.trim();
+      const steps = document.getElementById('steps').value.split('\n').map((s) => s.trim()).filter(Boolean);
+      const json = JSON.stringify({ schema: 'aulalocal-v1', title, steps }, null, 2);
+      const bytes = new Blob([json]).size;
+      document.getElementById('out').innerHTML = `<div class="card"><h2>Pacote pronto (${bytes} bytes)</h2><pre>${json}</pre></div>`;
+    });
+  </script>
+</body>
+</html>
